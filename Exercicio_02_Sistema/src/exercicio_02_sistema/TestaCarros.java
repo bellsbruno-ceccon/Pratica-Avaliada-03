@@ -5,37 +5,139 @@ public class TestaCarros {
 	public static void criarCarroEletrico(String modelo, int velocidade, int bateria, int aceleracao) {
 
 		try {
+
 			CarroEletrico carro = new CarroEletrico(modelo, velocidade, bateria);
 
-			System.out.println("Antes da aceleração:");
-			carro.visualizar();
-
-			System.out.println("Depois da aceleração:");
 			carro.acelerar(aceleracao);
-			carro.visualizar();
 
-		} catch (IllegalArgumentException erro) {
-			System.out.println(erro.getMessage());
+			System.out.println("Modelo: " + carro.getModelo());
+			System.out.println("Velocidade atual: " + carro.getVelocidade() + " km/h");
+			System.out.println("Bateria restante: " + carro.getNivelBateria() + "%");
+
+		} catch (IllegalArgumentException e) {
+
+			System.out.println(e.getMessage());
+
 		}
 
-		System.out.println("--------------------------------");
+		System.out.println();
+	}
+
+	// ==========================
+	// TESTE 1
+	// ==========================
+	public static void testarAceleracaoValida() {
+
+		System.out.println("========================================");
+		System.out.println("TESTE 1 - ACELERAÇÃO VÁLIDA");
+		System.out.println("========================================");
+
+		System.out.println("Entrada:");
+		System.out.println("Modelo: Tesla Model 3");
+		System.out.println("Velocidade inicial (km/h): 0");
+		System.out.println("Bateria (%): 20");
+		System.out.println("Aceleração (km/h): 30");
+
+		System.out.println();
+		System.out.println("Saída:");
+
+		criarCarroEletrico("Tesla Model 3", 0, 20, 30);
+	}
+
+	// ==========================
+	// TESTE 2
+	// ==========================
+	public static void testarAceleracaoInvalida() {
+
+		System.out.println("========================================");
+		System.out.println("TESTE 2 - ACELERAÇÃO INVÁLIDA");
+		System.out.println("========================================");
+
+		System.out.println("Entrada:");
+		System.out.println("Modelo: Tesla Model 3");
+		System.out.println("Velocidade inicial (km/h): 0");
+		System.out.println("Bateria (%): 80");
+		System.out.println("Aceleração (km/h): -10");
+
+		System.out.println();
+		System.out.println("Saída:");
+
+		criarCarroEletrico("Tesla Model 3", 0, 80, -10);
+	}
+
+	// ==========================
+	// TESTE 3
+	// ==========================
+	public static void testarBateriaInsuficiente() {
+
+		System.out.println("========================================");
+		System.out.println("TESTE 3 - BATERIA INSUFICIENTE");
+		System.out.println("========================================");
+
+		System.out.println("Entrada:");
+		System.out.println("Modelo: Tesla Model 3");
+		System.out.println("Velocidade inicial (km/h): 0");
+		System.out.println("Bateria (%): 10");
+		System.out.println("Aceleração (km/h): 20");
+
+		System.out.println();
+		System.out.println("Saída:");
+
+		criarCarroEletrico("Tesla Model 3", 0, 10, 20);
+	}
+
+	// ==========================
+	// TESTE 4
+	// ==========================
+	public static void testarBateriaNegativa() {
+
+		System.out.println("========================================");
+		System.out.println("TESTE 4 - BATERIA NEGATIVA");
+		System.out.println("========================================");
+
+		System.out.println("Entrada:");
+		System.out.println("Modelo: Tesla Model 3");
+		System.out.println("Velocidade inicial (km/h): 0");
+		System.out.println("Bateria (%): -5");
+
+		System.out.println();
+		System.out.println("Saída:");
+
+		criarCarroEletrico("Tesla Model 3", 0, -5, 20);
+	}
+
+	// ==========================
+	// TESTE 5
+	// ==========================
+	public static void testarBateriaAcimaDe100() {
+
+		System.out.println("========================================");
+		System.out.println("TESTE 5 - BATERIA ACIMA DE 100");
+		System.out.println("========================================");
+
+		System.out.println("Entrada:");
+		System.out.println("Modelo: Tesla Model 3");
+		System.out.println("Velocidade inicial (km/h): 0");
+		System.out.println("Bateria (%): 120");
+
+		System.out.println();
+		System.out.println("Saída:");
+
+		criarCarroEletrico("Tesla Model 3", 0, 120, 20);
 	}
 
 	public static void main(String[] args) {
 
-		System.out.println("Teste 1 - Criação de carro elétrico e aceleração válida");
-		criarCarroEletrico("Tesla Model 3", 0, 80, 10);
+		testarAceleracaoValida();
 
-		System.out.println("Teste 2 - Aceleração com valor inválido");
-		criarCarroEletrico("Tesla Model 3", 0, 80, 0);
+		testarAceleracaoInvalida();
 
-		System.out.println("Teste 3 - Bateria insuficiente");
-		criarCarroEletrico("Tesla Model 3", 0, 10, 20);
+		testarBateriaInsuficiente();
 
-		System.out.println("Teste 4 - Nível de bateria negativo");
-		criarCarroEletrico("Tesla Model 3", 0, -10, 5);
+		testarBateriaNegativa();
 
-		System.out.println("Teste 5 - Nível de bateria acima de 100");
-		criarCarroEletrico("Tesla Model 3", 0, 150, 5);
+		testarBateriaAcimaDe100();
+
 	}
+
 }

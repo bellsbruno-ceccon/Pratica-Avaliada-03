@@ -31,7 +31,7 @@ public class CarroEletrico extends Carro {
 
 		Validacao.validarAceleracao(valor);
 
-		int consumo = valor / 2;
+		int consumo = valor * CONSUMO_POR_ACELERACAO;
 
 		Validacao.validarBateriaInsuficiente(
 				nivelBateria,
